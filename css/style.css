@@ -1,0 +1,150 @@
+@font-face {
+  font-family: Cormorant; font-weight: 300 700; font-style: normal;
+  src: url("../assets/fonts/CormorantGaramond.woff2") format("woff2"); font-display: swap;
+}
+@font-face {
+  font-family: Caveat; font-weight: 400 700; font-style: normal;
+  src: url("../assets/fonts/Caveat.woff2") format("woff2"); font-display: swap;
+}
+@font-face {
+  font-family: Parisienne; font-weight: 400; font-style: normal;
+  src: url("../assets/fonts/Parisienne.woff2") format("woff2"); font-display: swap;
+}
+:root {
+  --gold: #f3ca82; --ink: #48281e; --paper: #f8edd3;
+  --grain: url("../assets/textures/papier.jpg");
+  background: #000; color-scheme: dark;
+}
+* { box-sizing: border-box }
+body,html,main { width:100%; height:100%; margin:0; overflow:hidden; overscroll-behavior:none }
+main { position:relative; isolation:isolate; background:#000; height:100dvh }
+.sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; margin:0 }
+[hidden] { display:none !important }
+#snow, #candles, #intro { position:absolute; inset:0; width:100%; height:100%; display:block }
+#snow, #candles { pointer-events:none }
+#candles.orbit { pointer-events:auto; touch-action:none; cursor:grab }
+#candles.orbit:active { cursor:grabbing }
+#intro {
+  display:grid; place-items:center; background:#000; color:#f8eedb;
+  font-family:Cormorant,Baskerville,Georgia,serif; text-align:center;
+  padding:max(14px,env(safe-area-inset-top)) 16px max(14px,env(safe-area-inset-bottom));
+}
+.invitation { width:min(100%,610px); animation:welcome 1.65s ease-out both; margin-top:-1.5vh }
+.sound { display:block; width:160px; height:55px; margin:0 auto 21px; color:var(--gold); filter:drop-shadow(0 0 10px #edac4430) }
+h1 { margin:0; font-weight:450; font-size:clamp(34px,5.6vw,52px); line-height:1.13; letter-spacing:-.025em }
+.invitation p {
+  margin:17px auto 36px; max-width:16.5em; color:#c6baaa; text-wrap:balance;
+  font-size:clamp(19px,2.1vw,22px); font-weight:420; line-height:1.43;
+}
+#begin {
+  background:transparent; color:var(--gold); font:550 17px/1 Cormorant,Georgia,serif;
+  border:1px solid #bc995e; border-radius:2px; min-width:118px; min-height:46px;
+  padding:.65em 1.8em .65em 2em; letter-spacing:.2em; cursor:pointer;
+  transition:background .38s, color .38s, border-color .38s, box-shadow .38s;
+  touch-action:manipulation; -webkit-tap-highlight-color:transparent;
+}
+#begin:focus-visible { outline:1px solid var(--gold); outline-offset:6px }
+#begin:hover,#begin:active { color:#ffe7b6; background:#cc974916; border-color:#f3cb83; box-shadow:0 0 32px #ffbd5b15 }
+@keyframes welcome { from { opacity:0; transform:translateY(6px) } to { opacity:1; transform:none } }
+@media (max-height:440px) {
+  .sound { height:39px; margin-bottom:10px }
+  h1 { font-size:33px }
+  .invitation p { margin:10px auto 17px; font-size:18px }
+}
+@media (prefers-reduced-motion:reduce) {
+  .invitation { animation:none }
+  #begin { transition:none }
+}
+
+/* Les quatre faces de l'enveloppe se replient autour de la même feuille. */
+#post { position:absolute; top:50%; left:50%; visibility:hidden; transform:translate(-50%,-50%); pointer-events:none }
+.surface,.side,.gusset,.face,.front,#page,#unfold {
+  position:absolute; inset:0; border-radius:2px;
+}
+.paper { background-color:var(--paper); isolation:isolate }
+.paper::after {
+  content:""; position:absolute; inset:0; background:var(--grain) center/370px 370px;
+  mix-blend-mode:multiply; opacity:.2; pointer-events:none; border-radius:inherit;
+}
+#back {
+  background-image:linear-gradient(180deg,#78481ca6,#9972478c 23%,#4c250c9c 95%);
+  box-shadow:0 6px 70px #f4ae3912, 0 0 2px #f8bd68;
+}
+#pocket { z-index:4 }
+.side { background-image:linear-gradient(120deg,#fbd99452,transparent 30%,#92531c46 62%),linear-gradient(8deg,#99622380,transparent 85%) }
+.side.left { clip-path:polygon(0 0,58% 52%,0 100%) }
+.side.right { clip-path:polygon(100% 0,42% 52%,100% 100%); background-image:linear-gradient(260deg,#b984482e,#6d381a4f 36%,#3b1b115e 70%) }
+.gusset { filter:drop-shadow(0 -1px 1.2px #5d300f42) }
+.front {
+  clip-path:polygon(0 100%,47.5% 48%,49% 47.1%,51% 47.1%,52.5% 48%,100% 100%);
+  background-image:linear-gradient(9deg,#fff9e42e 20%,#b9905936 62%,#8d531849 82%);
+  box-shadow:inset 0 -3px 4px #a2703038,inset 0 -1px #fff8df;
+}
+#flap {
+  height:66%; transform-origin:center top; z-index:5; transform-style:preserve-3d;
+  will-change:transform;
+}
+#flap-shadow {
+  height:66%; transform-origin:center top; z-index:5; filter:blur(3px); pointer-events:none;
+}
+#flap-shadow::before {
+  content:""; position:absolute; inset:0; background:#47220870;
+  clip-path:polygon(0 0,100% 0,52.4% 98.2%,51% 99.7%,49% 99.7%,47.6% 98.2%);
+}
+.face { clip-path:polygon(0 0,100% 0,52.4% 98.2%,51% 99.7%,49% 99.7%,47.6% 98.2%) }
+.outside {
+  background-image:linear-gradient(141deg,#fff8df77,transparent 45%,#daac6666 95%),linear-gradient(25deg,#f1c58761,transparent 40%);
+  box-shadow:inset 0 2px 3px #fffbd4;
+}
+.inside { display:none; background-image:linear-gradient(to bottom,#85532288,#bd8d4b52 7%,#fce5b28a 60%) }
+.inside::before {
+  content:""; position:absolute; inset:2px 4% 10%;
+  clip-path:polygon(0 0,100% 0,50% 100%);
+  background:linear-gradient(143deg,transparent 44%,#d89f594d),linear-gradient(#43151b,#77232b 40%,#5f1925);
+}
+#wax {
+  inset:55.6% auto auto 50%; width:17.65%; aspect-ratio:1; z-index:6;
+  transform:translate(-50%,-50%); filter:drop-shadow(1px 3px 3px #37130885);
+}
+#wax img { display:block; width:100%; height:100% }
+#sheet { position:absolute; top:50%; left:50%; z-index:3; color:var(--ink); transform:translate(-50%,-50%) }
+#unfold { perspective:1450px; filter:drop-shadow(0 4px 11px #37190d46) }
+.leaf { position:absolute; width:100%; height:33.39%; border-radius:1.4px }
+.top { top:0; transform-origin:center bottom; background-image:linear-gradient(#fff9e125,#a069231f 99%,#ab714b61) }
+.middle { top:33.3%; background-image:linear-gradient(#b28e6252,transparent 9%,#fff5d891 94%,#ac754952) }
+.bottom { bottom:0; transform-origin:center top; background-image:linear-gradient(#985b3147,#f3d9a511 12%,#b78d4f16) }
+#page {
+  overflow:hidden; background-image:
+    linear-gradient(180deg,transparent 31.7%,#92642b0c 33.2%,#fffdf740 33.4%,transparent 35%,transparent 64%,#fffdf757 66.5%,#95561e0f 66.85%,transparent 69%),
+    radial-gradient(ellipse at 42% 40%,#fffdf395,transparent 69%),
+    linear-gradient(125deg,#d9ba7638,#fffcee3d 26%,#ab6e1d1c 90%);
+  box-shadow:inset 0 0 50px #97622324,inset 0 0 4px #8f61184f,0 0 1px #e6bd77,0 0 100px #fbb24210;
+}
+#page::after { opacity:.125; z-index:-1 }
+.gilding { position:absolute; inset:3.3% 4.25%; border:1px solid #a172354d; pointer-events:none }
+.gilding::before,.gilding::after {
+  content:""; position:absolute; width:7px; height:7px; border:1px solid #926529a1;
+  background:#f7ecd3; top:-5px; left:50%; transform:translateX(-50%) rotate(45deg);
+}
+.gilding::after { top:auto; bottom:-5px }
+#reading {
+  position:absolute; inset:6.7% 9.3%; overflow:auto; overflow-wrap:anywhere; overscroll-behavior:contain;
+  scrollbar-width:thin; scrollbar-color:#90683166 transparent; color-scheme:light; touch-action:pan-y;
+  -webkit-overflow-scrolling:touch; outline:none;
+}
+#reading:focus-visible { outline:1px dotted #996b3966; outline-offset:5px }
+.composition { min-height:100%; display:flex; flex-direction:column; justify-content:center; padding:2% 2.6% 3% }
+.winter { display:block; flex:none; width:47%; max-width:194px; color:#9e742f; margin:0 auto 7.5% }
+#words { font:470 var(--body-size,28px)/1.34 Caveat,"Bradley Hand",cursive; font-synthesis:none }
+#words > * { white-space:pre-wrap; margin:0; padding:0 .09em; font-weight:inherit }
+#words > * + * { margin-top:.96em }
+#words .title,#words .signature { font:400 1.62em/1.26 Parisienne,"Snell Roundhand",cursive }
+#words .title { text-align:center; font-size:1.78em; padding-bottom:.02em; text-wrap:balance }
+#words .signature { text-align:right; margin:.83em .36em 0 0 }
+@media (orientation:landscape) and (max-height:540px) {
+  .winter { width:28%; margin-bottom:2% }
+  #words .title { font-size:1.4em }
+  #words > * + * { margin-top:.54em }
+  #words .signature { font-size:1.3em; margin-top:.55em }
+  .composition { padding-block:0 }
+}

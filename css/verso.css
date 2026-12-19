@@ -1,0 +1,39 @@
+/* Le cadre de saisie reste immobile, même lorsque la feuille est vue de profil. */
+.turn-area, .turn-paper, .turn-reverse { position:absolute; inset:0 }
+.turn-area {
+  perspective:1600px; pointer-events:auto; touch-action:pan-y pinch-zoom;
+  cursor:grab; -webkit-tap-highlight-color:transparent;
+}
+.turn-area #reading { touch-action:pan-y pinch-zoom }
+.turn-area.dragging, .turn-area.dragging * {
+  cursor:grabbing; -webkit-user-select:none; user-select:none;
+}
+.turn-paper { -webkit-transform-style:preserve-3d; transform-style:preserve-3d }
+.turn-paper #page, .turn-reverse {
+  -webkit-backface-visibility:hidden; backface-visibility:hidden;
+}
+.turn-paper #page { transform:translateZ(.2px) }
+.turn-reverse {
+  display:grid; place-items:center; border-radius:2px; cursor:pointer;
+  transform:rotateY(180deg) translateZ(.2px);
+  background-image:
+    linear-gradient(180deg,transparent 31%,#fffdf76b 33.25%,#8d5f2915 33.5%,transparent 36%,
+      transparent 64%,#8d5f2913 66.5%,#fffdf75c 66.9%,transparent 69%),
+    radial-gradient(ellipse at 38% 36%,#fffdf393,transparent 70%),
+    linear-gradient(120deg,#e1be782d,transparent 27%,#9f5f1929);
+  box-shadow:inset 0 0 46px #97622324,inset 0 0 4px #8f61184f,0 0 1px #e6bd77,0 0 100px #fbb24210;
+}
+.turn-reverse::after { opacity:.15 }
+.turn-reverse:focus-visible { outline:1px dotted #996b3966; outline-offset:-16px }
+.turn-reverse svg {
+  width:19%; max-width:110px; max-height:40%; color:#b18a45; opacity:.72;
+  filter:drop-shadow(0 -1px .4px #79532794) drop-shadow(0 1.4px .3px #fffdef);
+  pointer-events:none;
+}
+/* Chaque face reçoit moins de lumière quand elle s'éloigne du regard. */
+.turn-paper #page::before, .turn-reverse::before {
+  content:""; position:absolute; inset:0; pointer-events:none; z-index:2;
+  background:linear-gradient(100deg,#7540151c,#573311b5);
+  opacity:var(--slant,0);
+}
+.turn-reverse::before { transform:scaleX(-1) }
