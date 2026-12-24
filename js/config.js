@@ -39,19 +39,10 @@ Ouh là.
 
 Ça devient dangereux, cette lettre commence à être mignonne.
 
-Bon, tant qu’on y est, je vais en profiter pour faire le petit bilan annuel de ma situation sentimentale, celui que personne n’a demandé.
-
-Ça fait maintenant un an que je suis à fond sur toi et, comme tu peux le constater, ça commence doucement à se calmer puisque je viens seulement de te développer un site internet pour Noël.
-
-Je pense que je gère plutôt bien la situation dans l’ensemble.
-
-Mais plus sérieusement, Zoé, au-delà du fait que je sois amoureux de toi, t’es vraiment une personne que j’adore avoir dans ma vie.
+Bon, tant qu’on y est,  t’es vraiment une personne que j’adore avoir dans ma vie.
 
 T’es devenue l’une des premières personnes à qui j’ai envie de raconter les trucs qui m’arrivent. Parfois, il m’arrive une connerie et, avant même d’avoir réglé le problème, je suis déjà en train de me dire « Putain, faut que je raconte ça à Zoé. »
 
-J’aime énormément ta personnalité, ton humour et nos discussions, aussi bien les plus sérieuses que celles où, à nous deux, on atteint péniblement un quotient intellectuel à deux chiffres.
-
-Et même si je passe une bonne partie de mon temps à t’emmerder, je tiens énormément à toi et je suis vraiment content de t’avoir rencontrée.
 
 Voilà, c’étaient les quelques secondes de maturité auxquelles tu avais droit pour cette année.
 
